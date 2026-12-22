@@ -166,6 +166,15 @@ void FAuraGameplayTags::InitializeNativeGameplayTags()
 	FName("Attributes.Resistance.Physical"),
 	FString("Physical Damage Resistance")
 	);
+	
+	/*
+	 *Meta Attributes
+	 */
+	
+	GameplayTags.Attributes_Meta_IncomingXp = UGameplayTagsManager::Get().AddNativeGameplayTag(
+	FName("Attributes.Meta.IncomingXp"),
+	FString("Incoming Xp Meta Attribute-")
+	);
 
 	/*
 	 *Map of Damage Types to Resistances
