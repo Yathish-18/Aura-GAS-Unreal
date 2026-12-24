@@ -8,8 +8,7 @@
 #include "OverlayWidgetController.generated.h"
 
 struct FAuraAbilityInfo;
-class UAbilityInfo;
-class UAuraAbilitySystemComponent;
+
 
 USTRUCT(BlueprintType)
 struct FUIWidgetRow : public FTableRowBase
@@ -30,7 +29,12 @@ struct FUIWidgetRow : public FTableRowBase
 	UTexture2D* Image = nullptr;
 };
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnAttributeChangedSignature, float, NewHealth);
+class UAuraUserWidget;
+class UAbilityInfo;
+class UAuraAbilitySystemComponent;
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerStatChangedSignature, int32, NewValue);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnAttributeChangedSignature, float, NewHealth); 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FMessageWidgetRowSignature, FUIWidgetRow, Row);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FAbilityInfoSignature, const FAuraAbilityInfo&, Info); 
 
@@ -66,6 +70,9 @@ public:
 
 	UPROPERTY(BlueprintAssignable, Category = "Gas|XP")
 	FOnAttributeChangedSignature OnXPPercentChangeDelegate;
+
+	UPROPERTY(BlueprintAssignable, Category = "Gas|Level")
+	FOnPlayerStatChangedSignature OnPlayerLevelChangeDelegate;
 	
 
 protected:
