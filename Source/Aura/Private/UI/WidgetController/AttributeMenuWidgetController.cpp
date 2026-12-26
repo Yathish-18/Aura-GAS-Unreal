@@ -3,6 +3,7 @@
 
 #include "UI/WidgetController/AttributeMenuWidgetController.h"
 #include "AbilitySystem/AuraAttributeSet.h"
+#include "Player/AuraPlayerState.h"
 
 
 void UAttributeMenuWidgetController::BroadcastInitialValues()
@@ -29,6 +30,14 @@ void UAttributeMenuWidgetController::BindCallbacksToDependancies()
 			}
 			);
 	}
+
+	AAuraPlayerState* AuraPlayerState =  CastChecked<AAuraPlayerState>(PlayerState);
+	AuraPlayerState->OnAttributeChangedDelegate.AddLambda(
+	[this](int32 Points)
+		{
+			AttributesPointChangedDelegate.Broadcast(Points);
+		}
+	);
 	
 }
 
@@ -37,4 +46,7 @@ void UAttributeMenuWidgetController::BroadcastAttributeInfo(const FGameplayTag& 
 	FAuraAttributeInfo Info = AttributeInfo->FindAttributeInfoForTag(AttributeTag);
 	Info.AttributeValue = Attribute.GetNumericValue(AttributeSet);
 	AttributeInfoDelegate.Broadcast(Info);
+
+	AAuraPlayerState* AuraPlayerState =  CastChecked<AAuraPlayerState>(PlayerState);
+	AttributesPointChangedDelegate.Broadcast(AuraPlayerState->GetAttributePoints());
 }
